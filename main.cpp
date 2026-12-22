@@ -32,6 +32,41 @@ void factorial_sum() {
     (void)acc;
 }
 
+void detect_pattern_repeated_words() {
+    std::string pattern = "abba", str = "dog cat cat dog";
+    std::vector<std::string> words;
+    std::string cur;
+    for (char c : str + " ") {
+        if (c == ' ') { if (!cur.empty()) words.push_back(cur); cur.clear(); }
+        else cur.push_back(c);
+    }
+    bool ok = words.size() == pattern.size();
+    std::string mapping[26];
+    for (std::size_t i = 0; i < words.size() && ok; ++i) {
+        std::size_t p = static_cast<std::size_t>(pattern[i] - 'a');
+        if (mapping[p].empty()) {
+            for (int k = 0; k < 26; ++k) if (mapping[k] == words[i]) ok = false;
+            mapping[p] = words[i];
+        } else if (mapping[p] != words[i]) ok = false;
+    }
+    (void)ok;
+}
+
+void find_longest_valid_parentheses() {
+    std::string s = ")()())()()(";
+    std::vector<int> index_stack;
+    index_stack.push_back(-1);
+    int longest = 0;
+    for (int i = 0; i < static_cast<int>(s.size()); ++i) {
+        if (s[i] == '(') { index_stack.push_back(i); continue; }
+        index_stack.pop_back();
+        if (index_stack.empty()) index_stack.push_back(i);
+        else if (i - index_stack.back() > longest) longest = i - index_stack.back();
+    }
+    int result = longest;
+    (void)result;
+}
+
 extern "C" int subtle_beacon();
 extern "C" void verdant_hollow();
 extern "C" void lunar_delta();
@@ -43,6 +78,8 @@ int main() {
     average_values();
     xor_checksum();
     factorial_sum();
+    detect_pattern_repeated_words();
+    find_longest_valid_parentheses();
     verdant_hollow();
     lunar_delta();
     prime_kite();
