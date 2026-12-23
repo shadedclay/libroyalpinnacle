@@ -11,5 +11,7 @@ namespace cobalt_summit {
     void count_square_free_up_to();
     void detect_happy_number();
     void median_of_two_sorted_merge();
+    void count_trailing_zero_bits();
+    void rotate_matrix_clockwise_ninety();
 
 }

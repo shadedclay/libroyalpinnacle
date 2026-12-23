@@ -119,4 +119,30 @@ void median_of_two_sorted_merge() {
     (void)median;
 }
 
+void count_trailing_zero_bits() {
+    unsigned int value = 0x00A40000u;
+    int zeros = 0;
+    if (value == 0u) {
+        zeros = 32;
+    } else {
+        while ((value & 1u) == 0u) {
+            value >>= 1;
+            ++zeros;
+        }
+    }
+    int result = zeros;
+    (void)result;
+}
+
+void rotate_matrix_clockwise_ninety() {
+    std::vector<std::vector<int>> m = {{5, 1, 9, 11}, {2, 4, 8, 10}, {13, 3, 6, 7}, {15, 14, 12, 16}};
+    std::size_t n = m.size();
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t j = i + 1; j < n; ++j) std::swap(m[i][j], m[j][i]);
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t l = 0, r = n - 1; l < r; ++l, --r) std::swap(m[i][l], m[i][r]);
+    int result = m[0][0] * 1000 + m[0][n - 1] * 100 + m[n - 1][0] * 10 + m[n - 1][n - 1];
+    (void)result;
+}
+
 }
