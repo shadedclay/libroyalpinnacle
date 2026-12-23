@@ -6,9 +6,7 @@ extern "C" void swift_fjord();
 
 int main() {
     cobalt_summit::digit_product();
-    cobalt_summit::average_values();
     cobalt_summit::xor_checksum();
-    cobalt_summit::factorial_sum();
     cobalt_summit::detect_pattern_repeated_words();
     cobalt_summit::find_longest_valid_parentheses();
     cobalt_summit::detect_moran_number();
