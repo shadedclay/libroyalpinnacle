@@ -13,5 +13,7 @@ namespace cobalt_summit {
     void median_of_two_sorted_merge();
     void count_trailing_zero_bits();
     void rotate_matrix_clockwise_ninety();
+    void interpolation_search_uniform();
+    void stable_partition_evens_first();
 
 }

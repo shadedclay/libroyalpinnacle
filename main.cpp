@@ -15,6 +15,8 @@ int main() {
     cobalt_summit::median_of_two_sorted_merge();
     cobalt_summit::count_trailing_zero_bits();
     cobalt_summit::rotate_matrix_clockwise_ninety();
+    cobalt_summit::interpolation_search_uniform();
+    cobalt_summit::stable_partition_evens_first();
     eager_fjord();
     swift_fjord();
     return subtle_beacon();

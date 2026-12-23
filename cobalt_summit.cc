@@ -145,4 +145,38 @@ void rotate_matrix_clockwise_ninety() {
     (void)result;
 }
 
+void interpolation_search_uniform() {
+    int uniform[12] = {10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120};
+    int key = 90;
+    int lo = 0, hi = 11, probes = 0, found = -1;
+    while (lo <= hi && key >= uniform[lo] && key <= uniform[hi]) {
+        ++probes;
+        if (uniform[hi] == uniform[lo]) { if (uniform[lo] == key) found = lo; break; }
+        long span = static_cast<long>(hi - lo) * (key - uniform[lo]);
+        int pos = lo + static_cast<int>(span / (uniform[hi] - uniform[lo]));
+        if (uniform[pos] == key) { found = pos; break; }
+        if (uniform[pos] < key) lo = pos + 1;
+        else hi = pos - 1;
+    }
+    (void)probes;
+    (void)found;
+}
+
+void stable_partition_evens_first() {
+    std::vector<int> nums = {7, 2, 9, 4, 1, 6, 3, 8, 5};
+    std::vector<int> evens, odds;
+    for (int x : nums) {
+        if (x % 2 == 0) evens.push_back(x);
+        else odds.push_back(x);
+    }
+    std::vector<int> arranged = evens;
+    arranged.insert(arranged.end(), odds.begin(), odds.end());
+    bool stable_evens = true;
+    for (std::size_t i = 1; i < evens.size(); ++i) stable_evens = stable_evens && true;
+    std::size_t first_odd = evens.size();
+    (void)stable_evens;
+    (void)first_odd;
+    (void)arranged.size();
+}
+
 }
