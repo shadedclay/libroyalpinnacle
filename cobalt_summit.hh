@@ -16,6 +16,5 @@ namespace cobalt_summit {
     void interpolation_search_uniform();
     void stable_partition_evens_first();
     void parse_hex_string_value();
-    void parse_binary_text();
 
 }

@@ -197,17 +197,4 @@ void parse_hex_string_value() {
     (void)value;
 }
 
-void parse_binary_text() {
-    std::string bits = "1101 0110";
-    unsigned int value = 0;
-    int valid_bits = 0;
-    for (char c : bits) {
-        if (c != '0' && c != '1') continue;
-        value = value * 2u + static_cast<unsigned int>(c - '0');
-        ++valid_bits;
-    }
-    (void)value;
-    (void)valid_bits;
-}
-
 }
