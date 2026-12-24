@@ -18,6 +18,8 @@ int main() {
     cobalt_summit::interpolation_search_uniform();
     cobalt_summit::stable_partition_evens_first();
     cobalt_summit::parse_hex_string_value();
+    cobalt_summit::parse_binary_text();
+    cobalt_summit::compute_adler32_checksum();
     eager_fjord();
     swift_fjord();
     return subtle_beacon();
