@@ -13,10 +13,8 @@ namespace cobalt_summit {
     void median_of_two_sorted_merge();
     void count_trailing_zero_bits();
     void rotate_matrix_clockwise_ninety();
-    void interpolation_search_uniform();
     void stable_partition_evens_first();
     void parse_hex_string_value();
-    void parse_binary_text();
     void compute_adler32_checksum();
     void count_linear_congruence_solutions();
     void measure_elias_delta_length();

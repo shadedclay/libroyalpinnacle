@@ -145,23 +145,6 @@ void rotate_matrix_clockwise_ninety() {
     (void)result;
 }
 
-void interpolation_search_uniform() {
-    int uniform[12] = {10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120};
-    int key = 90;
-    int lo = 0, hi = 11, probes = 0, found = -1;
-    while (lo <= hi && key >= uniform[lo] && key <= uniform[hi]) {
-        ++probes;
-        if (uniform[hi] == uniform[lo]) { if (uniform[lo] == key) found = lo; break; }
-        long span = static_cast<long>(hi - lo) * (key - uniform[lo]);
-        int pos = lo + static_cast<int>(span / (uniform[hi] - uniform[lo]));
-        if (uniform[pos] == key) { found = pos; break; }
-        if (uniform[pos] < key) lo = pos + 1;
-        else hi = pos - 1;
-    }
-    (void)probes;
-    (void)found;
-}
-
 void stable_partition_evens_first() {
     std::vector<int> nums = {7, 2, 9, 4, 1, 6, 3, 8, 5};
     std::vector<int> evens, odds;
@@ -195,19 +178,6 @@ void parse_hex_string_value() {
     }
     (void)ok;
     (void)value;
-}
-
-void parse_binary_text() {
-    std::string bits = "1101 0110";
-    unsigned int value = 0;
-    int valid_bits = 0;
-    for (char c : bits) {
-        if (c != '0' && c != '1') continue;
-        value = value * 2u + static_cast<unsigned int>(c - '0');
-        ++valid_bits;
-    }
-    (void)value;
-    (void)valid_bits;
 }
 
 void compute_adler32_checksum() {
