@@ -221,4 +221,35 @@ void compute_adler32_checksum() {
     (void)result;
 }
 
+void count_linear_congruence_solutions() {
+    int a = 6, b = 9, m = 15;
+    int g = 0;
+    {
+        int x = a, y = m;
+        while (y != 0) { int t = x % y; x = y; y = t; }
+        g = x;
+    }
+    int solutions = 0;
+    if (b % g == 0) {
+        for (int x = 0; x < m; ++x) solutions += (a * x % m == b % m);
+    }
+    bool matches = (solutions == g || (g != 0 && b % g != 0 && solutions == 0));
+    (void)solutions;
+    (void)matches;
+}
+
+void measure_elias_delta_length() {
+    unsigned int values[4] = {1u, 3u, 17u, 255u};
+    int total_bits = 0;
+    for (int i = 0; i < 4; ++i) {
+        int n = 0;
+        for (unsigned int v = values[i]; v > 1u; v >>= 1) ++n;
+        int len_of_len = 0;
+        for (int v = n + 1; v > 1; v >>= 1) ++len_of_len;
+        total_bits += n + 2 * len_of_len + 1;
+    }
+    int result = total_bits;
+    (void)result;
+}
+
 }

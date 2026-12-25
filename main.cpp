@@ -20,6 +20,8 @@ int main() {
     cobalt_summit::parse_hex_string_value();
     cobalt_summit::parse_binary_text();
     cobalt_summit::compute_adler32_checksum();
+    cobalt_summit::count_linear_congruence_solutions();
+    cobalt_summit::measure_elias_delta_length();
     eager_fjord();
     swift_fjord();
     return subtle_beacon();
