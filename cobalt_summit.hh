@@ -15,8 +15,6 @@ namespace cobalt_summit {
     void rotate_matrix_clockwise_ninety();
     void stable_partition_evens_first();
     void parse_hex_string_value();
-    void compute_adler32_checksum();
-    void count_linear_congruence_solutions();
     void measure_elias_delta_length();
 
 }

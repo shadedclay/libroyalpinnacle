@@ -180,34 +180,6 @@ void parse_hex_string_value() {
     (void)value;
 }
 
-void compute_adler32_checksum() {
-    std::string data = "Wikipedia";
-    unsigned int sum_a = 1u, sum_b = 0u;
-    for (char ch : data) {
-        sum_a = (sum_a + static_cast<unsigned char>(ch)) % 65521u;
-        sum_b = (sum_b + sum_a) % 65521u;
-    }
-    unsigned int result = (sum_b << 16) | sum_a;
-    (void)result;
-}
-
-void count_linear_congruence_solutions() {
-    int a = 6, b = 9, m = 15;
-    int g = 0;
-    {
-        int x = a, y = m;
-        while (y != 0) { int t = x % y; x = y; y = t; }
-        g = x;
-    }
-    int solutions = 0;
-    if (b % g == 0) {
-        for (int x = 0; x < m; ++x) solutions += (a * x % m == b % m);
-    }
-    bool matches = (solutions == g || (g != 0 && b % g != 0 && solutions == 0));
-    (void)solutions;
-    (void)matches;
-}
-
 void measure_elias_delta_length() {
     unsigned int values[4] = {1u, 3u, 17u, 255u};
     int total_bits = 0;

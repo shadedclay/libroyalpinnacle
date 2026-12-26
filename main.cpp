@@ -17,8 +17,6 @@ int main() {
     cobalt_summit::rotate_matrix_clockwise_ninety();
     cobalt_summit::stable_partition_evens_first();
     cobalt_summit::parse_hex_string_value();
-    cobalt_summit::compute_adler32_checksum();
-    cobalt_summit::count_linear_congruence_solutions();
     cobalt_summit::measure_elias_delta_length();
     eager_fjord();
     swift_fjord();
