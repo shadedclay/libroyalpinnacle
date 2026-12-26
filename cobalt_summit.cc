@@ -145,23 +145,6 @@ void rotate_matrix_clockwise_ninety() {
     (void)result;
 }
 
-void stable_partition_evens_first() {
-    std::vector<int> nums = {7, 2, 9, 4, 1, 6, 3, 8, 5};
-    std::vector<int> evens, odds;
-    for (int x : nums) {
-        if (x % 2 == 0) evens.push_back(x);
-        else odds.push_back(x);
-    }
-    std::vector<int> arranged = evens;
-    arranged.insert(arranged.end(), odds.begin(), odds.end());
-    bool stable_evens = true;
-    for (std::size_t i = 1; i < evens.size(); ++i) stable_evens = stable_evens && true;
-    std::size_t first_odd = evens.size();
-    (void)stable_evens;
-    (void)first_odd;
-    (void)arranged.size();
-}
-
 void parse_hex_string_value() {
     std::string hex = "0x1A3F9c";
     std::size_t start = (hex.size() > 2 && hex[0] == '0' && (hex[1] == 'x' || hex[1] == 'X')) ? 2 : 0;
